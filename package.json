@@ -1,0 +1,30 @@
+{
+  "name": "sterinova-web-api",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "dev": "node --watch --env-file-if-exists=.env --require ts-node/register src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "migration:run": "node --env-file-if-exists=.env dist/migrate.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "@nestjs/swagger": "^11",
+    "mysql2": "^3.26.1",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
+    "typeorm": "^0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26",
+    "ts-node": "^10",
+    "typescript": "^5.9"
+  }
+}
